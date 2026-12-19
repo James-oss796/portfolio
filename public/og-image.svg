@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#F6F3EC"/>
+  <circle cx="1030" cy="85" r="310" fill="#F3DDCF" opacity=".68"/>
+  <circle cx="1030" cy="85" r="214" fill="#E8B996" opacity=".34"/>
+  <rect x="72" y="72" width="72" height="72" rx="20" fill="#16140F"/>
+  <path d="M103 91v36q0 13-11 13-7 0-11-5m48-44v49m0-49h12q13 0 13 13t-13 12h-12m12 0q15 0 15 12t-15 12h-12" fill="none" stroke="#FF7A45" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="72" y="260" fill="#C2410C" font-family="monospace" font-size="22" letter-spacing="4">BACKEND SOFTWARE ENGINEER</text>
+  <text x="66" y="365" fill="#16140F" font-family="Georgia,serif" font-size="84">James Brian Ndung’u</text>
+  <text x="72" y="433" fill="#6B655A" font-family="Arial,sans-serif" font-size="31">Java · Spring Boot · PostgreSQL</text>
+  <text x="72" y="545" fill="#6B655A" font-family="monospace" font-size="19" letter-spacing="2">NAKURU, KENYA</text>
+</svg>

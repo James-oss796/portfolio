@@ -1,0 +1,8 @@
+import { Download } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { education, experience, profile } from '../data/content'
+import SectionDivider from '../components/ui/SectionDivider'
+
+export default function Experience() {
+  return <main className="page-main"><section className="page-hero container"><span className="eyebrow">EXPERIENCE / EDUCATION</span><h1>Learning by <em>building and doing.</em></h1><p>Software development, network installation and computer science study have shaped my current direction toward backend engineering.</p><div className="page-hero-links"><a href={profile.cv} download><Download size={15}/> Download CV</a><Link to="/about">Read my story </Link></div></section><SectionDivider variant="hairline"/><section className="container page-section"><div className="timeline">{experience.map((item, index) => <article className="timeline-item" key={item.role}><span className="timeline-mark"/><div className="timeline-content"><span className="eyebrow">0{index + 1} / EXPERIENCE</span><small>{item.period}</small><h2>{item.role}</h2><h3>{item.organisation}</h3><ul>{item.points.map((point) => <li key={point}>{point}</li>)}</ul></div></article>)}<article className="timeline-item education-item"><span className="timeline-mark"/><div className="timeline-content"><span className="eyebrow">EDUCATION</span><small>{education.completion}</small><h2>{education.degree}</h2><h3>{education.institution}</h3><p>Relevant coursework: {education.coursework}</p></div></article></div></section><section className="container skills-footer"><Link to="/contact" className="button button-primary">Discuss an opportunity </Link></section></main>
+}
