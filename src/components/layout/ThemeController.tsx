@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useLayoutEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { ThemeContext, type Theme } from '../../contexts/ThemeContext'
 
@@ -12,7 +12,7 @@ function initialTheme(): Theme {
 
 export default function ThemeController({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<Theme>(initialTheme)
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.dataset.theme = theme
     try { localStorage.setItem('jb-theme', theme) } catch { /* Theme remains active for this session. */ }
   }, [theme])

@@ -1,4 +1,15 @@
-export type ProjectStatus = 'In progress' | 'Design stage' | 'Deployed'
+export type ProjectStatus = 'In progress' | 'Design stage' | 'Deployed' | 'Needs review'
+
+export type ProjectVisuals = {
+  problem?: string
+  architecture?: { nodes: { id: string; label: string; note?: string }[]; edges: { from: string; to: string; label?: string }[] }
+  flow?: { nodes: { id: string; label: string; note?: string }[]; edges: { from: string; to: string; label?: string }[] }
+  tables?: { name: string; fields: string[] }[]
+  gallery?: { src: string; alt: string; caption: string; kind: 'Screenshot' | 'Illustration' }[]
+  decisions?: { decision: string; why?: string; tradeOff?: string }[]
+  outcome?: string
+  nextSteps?: string[]
+}
 
 export type Project = {
   id: string
@@ -14,10 +25,15 @@ export type Project = {
   preview?: string
   live?: string
   repository?: string
+  visuals?: ProjectVisuals
   featured: boolean
 }
 
-export const profile = {
+export type Profile = {
+  name: string; shortName: string; role: string; focus: string; location: string; email: string; phone: string; phoneLink: string; github: string; githubName: string; linkedin: string; cv: string; portrait: string; availability: string; intro: string; about: string[]; emailSubject: string; emailBody: string; whatsappMessage: string; heroRoles?: string[]
+}
+
+export const profile: Profile = {
   name: 'James Brian Ndung’u',
   shortName: 'James Brian',
   role: 'Backend Software Engineer',
@@ -38,9 +54,10 @@ export const profile = {
     'My project work has taken me from Spring Boot services and PostgreSQL migrations to deployed applications that integrate external APIs or run on serverless platforms. I like tracing a request from its entry point through validation, application logic, and persistence; that view helps me debug with evidence and keep responsibilities understandable.',
     'My networking field experience at SkyLink Networks also taught me to diagnose problems methodically across connected systems. I am continuing to deepen my Java, Spring Boot, and database skills while looking for opportunities to contribute, learn from experienced engineers, and build software that is useful to people.',
   ],
-  emailSubject: 'Let’s collaborate',
+  emailSubject: "Let's collaborate",
   emailBody: 'Hi James,\n\nI came across your portfolio and would like to discuss a collaboration or opportunity.\n\nBest regards,\n',
   whatsappMessage: 'Hi James, I saw your portfolio and would like to discuss a collaboration.',
+  heroRoles: ['Backend Software Engineer', 'Java & Spring Boot Developer', 'REST API & Database Designer', 'Full-Stack Developer (React, Next.js)', 'Cloud & Serverless Builder'],
 }
 
 export const socialLinks = [
@@ -56,6 +73,10 @@ export const projects: Project[] = [
     role: 'Full-stack development', stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Neon', 'Drizzle ORM', 'Vercel'], focus: 'External API integration and persistent application data',
     facts: ['Integrated Open Library and Project Gutenberg APIs for book discovery and reading content.', 'Implemented PostgreSQL data operations using Neon and Drizzle ORM, including user account and authentication functionality.', 'The project is deployed at gwen-books.vercel.app.'],
     preview : "/images/projects/gwen-books.png",
+    visuals: {
+      architecture: { nodes: [{ id: 'app', label: 'Next.js application' }, { id: 'open-library', label: 'Open Library API' }, { id: 'gutenberg', label: 'Project Gutenberg API' }, { id: 'db', label: 'PostgreSQL on Neon', note: 'Drizzle ORM · authentication' }], edges: [{ from: 'app', to: 'open-library' }, { from: 'app', to: 'gutenberg' }, { from: 'app', to: 'db' }] },
+      gallery: [{ src: '/shots/gwenbooks-1.png', alt: 'GwenBooks deployed landing page', caption: 'Captured from the deployed GwenBooks site.', kind: 'Screenshot' }, { src: '/images/projects/gwen-books.png', alt: 'Illustrative GwenBooks landing-page concept', caption: 'Portfolio illustration; not a live product screenshot.', kind: 'Illustration' }],
+    },
     decisions: ['Use public book services for discovery and reading content.', 'Use PostgreSQL data operations with a typed ORM.'], live: 'https://gwen-books.vercel.app/', repository: 'https://github.com/James-oss796/GwenBooks', featured: true,
   },
   {
@@ -64,6 +85,10 @@ export const projects: Project[] = [
     role: 'Full-stack development', stack: ['React', 'TypeScript', 'Vite', 'Hono', 'Cloudflare Workers', 'Cloudflare D1'], focus: 'Serverless APIs and relational persistence',
     facts: ['Built a serverless backend using Hono and Cloudflare Workers.', 'Used Cloudflare D1 for relational data persistence.', 'The application is deployed at koditrack.koditrack.workers.dev.'],
     preview : "/images/projects/koditrack.png",
+    visuals: {
+      architecture: { nodes: [{ id: 'web', label: 'React / Vite' }, { id: 'worker', label: 'Hono on Cloudflare Workers', note: 'Tenant-scoped requests' }, { id: 'd1', label: 'Cloudflare D1' }], edges: [{ from: 'web', to: 'worker' }, { from: 'worker', to: 'd1' }] },
+      gallery: [{ src: '/shots/koditrack-1.png', alt: 'KodiTrack deployed landing page', caption: 'Captured from the deployed KodiTrack site.', kind: 'Screenshot' }, { src: '/images/projects/koditrack.png', alt: 'Illustrative KodiTrack dashboard concept', caption: 'Portfolio illustration with sample dashboard data; not a product screenshot.', kind: 'Illustration' }],
+    },
     decisions: ['Use Hono for API routes on Cloudflare Workers.', 'Use D1 for relational application data.'], live: 'https://koditrack.koditrack.workers.dev/', repository: 'https://github.com/James-oss796/Koditrack', featured: true,
   },
   {
@@ -72,6 +97,11 @@ export const projects: Project[] = [
     role: 'Architecture and backend design', stack: ['Java', 'Spring Boot', 'PostgreSQL', 'Web3j', 'Solidity', 'Hardhat'], focus: 'Loan lifecycle modelling and event-recording flows',
     facts: ['Defined loan lifecycle workflows and relational data structures.', 'Specified backend integration using Java, Spring Boot, and Web3j.', 'Designed event-recording flows for loan approvals, disbursements, and repayments.'],
     preview : "/images/projects/pesachain.png",
+    visuals: {
+      architecture: { nodes: [{ id: 'service', label: 'Spring Boot' }, { id: 'records', label: 'PostgreSQL records' }, { id: 'web3j', label: 'Web3j' }, { id: 'events', label: 'Smart-contract events' }], edges: [{ from: 'service', to: 'records' }, { from: 'service', to: 'web3j' }, { from: 'web3j', to: 'events' }] },
+      flow: { nodes: [{ id: 'approval', label: 'Loan approval' }, { id: 'disbursement', label: 'Disbursement' }, { id: 'repayment', label: 'Repayment' }], edges: [{ from: 'approval', to: 'disbursement' }, { from: 'disbursement', to: 'repayment' }] },
+      gallery: [{ src: '/images/projects/pesachain.png', alt: 'PesaChain conceptual loan workflow', caption: 'Design-stage concept artwork; no live product is represented.', kind: 'Illustration' }],
+    },
     decisions: ['Keep financial records in PostgreSQL and use blockchain for event verification in the proposed architecture.'], repository: 'https://github.com/James-oss796/web3_PesaChain', featured: true,
   },
   {
@@ -80,6 +110,30 @@ export const projects: Project[] = [
     role: 'Independent project', stack: ['Java', 'Spring Boot', 'PostgreSQL', 'Maven', 'Flyway'], focus: 'REST endpoints, persistence, and repeatable schema changes',
     facts: ['Implemented product retrieval endpoints backed by PostgreSQL.', 'Configured Maven dependencies and Flyway migrations for application builds and database schema changes.', 'Currently extending CRUD functionality and error handling.'],
     decisions: ['Keep database schema changes versioned with Flyway.', 'Build the product operations incrementally and describe the current scope accurately.'], featured: true,
+    visuals: {
+      architecture: { nodes: [{ id: 'request', label: 'Request' }, { id: 'controller', label: 'Controller' }, { id: 'service', label: 'Service' }, { id: 'repository', label: 'Repository' }, { id: 'postgres', label: 'PostgreSQL' }, { id: 'flyway', label: 'Flyway migrations' }], edges: [{ from: 'request', to: 'controller' }, { from: 'controller', to: 'service' }, { from: 'service', to: 'repository' }, { from: 'repository', to: 'postgres' }, { from: 'flyway', to: 'postgres', label: 'version schema' }] },
+    },
+  },
+  {
+    id: 'taskflow-api', name: 'TaskFlow API', category: 'Backend API', status: 'Needs review',
+    summary: 'Spring Boot API using PostgreSQL, with tests, Docker, GitHub Actions CI, BCrypt, and stateless JWT authentication.',
+    role: 'Project details to confirm', stack: ['Java', 'Spring Boot', 'PostgreSQL', 'Docker', 'GitHub Actions', 'JWT', 'BCrypt'], focus: 'API security and delivery workflow',
+    facts: ['The supplied project notes describe a Spring Boot API backed by PostgreSQL.', 'The notes mention automated tests, Docker, and GitHub Actions CI.', 'Authentication is described as BCrypt password hashing with stateless JWT.'],
+    decisions: [], featured: false,
+    visuals: { architecture: { nodes: [{ id: 'api', label: 'Spring Boot API' }, { id: 'db', label: 'PostgreSQL' }, { id: 'ci', label: 'Tests · Docker · GitHub Actions' }, { id: 'auth', label: 'BCrypt · stateless JWT' }], edges: [{ from: 'api', to: 'db' }, { from: 'ci', to: 'api' }, { from: 'auth', to: 'api' }] } },
+    // TODO: Confirm this project and add its verified repository URL before publishing a source link.
+  },
+  {
+    id: 'afyaflow', name: 'AfyaFlow', category: 'Hospital management system', status: 'In progress',
+    summary: 'A hospital management system with appointment and queue workflows, role-specific dashboards, and live appointment status updates.',
+    role: 'Started as a group project; now extended independently', stack: ['React', 'Java', 'Spring Boot', 'PostgreSQL', 'JWT', 'WebSocket', 'gRPC'], focus: 'Role-based workflows and service boundaries',
+    facts: ['The system uses JWT-based role-based access control for doctor, admin, and patient dashboards.', 'Appointment booking and queue management support the primary workflows.', 'WebSocket carries live appointment status updates.', 'A separate gRPC service handles records.'],
+    decisions: ['Use a separate gRPC records service.', 'Use WebSocket for live appointment status updates.'], featured: false,
+    visuals: {
+      architecture: { nodes: [{ id: 'react', label: 'React dashboards' }, { id: 'api', label: 'Spring Boot API', note: 'JWT + RBAC' }, { id: 'db', label: 'PostgreSQL' }, { id: 'ws', label: 'WebSocket', note: 'Appointment status' }, { id: 'grpc', label: 'gRPC records service' }], edges: [{ from: 'react', to: 'api' }, { from: 'api', to: 'db' }, { from: 'api', to: 'ws' }, { from: 'api', to: 'grpc' }] },
+      flow: { nodes: [{ id: 'book', label: 'Appointment booking' }, { id: 'queue', label: 'Queue management' }, { id: 'status', label: 'Live status update' }], edges: [{ from: 'book', to: 'queue' }, { from: 'queue', to: 'status' }] },
+    },
+    // TODO: Confirm and add the repository URL when available; no URL was supplied.
   }
 ]
 
@@ -138,3 +192,24 @@ export const guide = [
   { number: '03', title: 'Experience', description: 'Software development, networking, and computer science studies.', href: '/experience' },
   { number: '04', title: 'Interactive lab', description: 'Explore API requests and backend concepts in the browser.', href: '/playground' },
 ]
+
+export const services = [
+  { id: 'rest-apis', title: 'REST API development', description: 'Build clearly structured endpoints with request validation and Java business logic.', stack: ['Java', 'Spring Boot', 'PostgreSQL'], icon: 'api' },
+  { id: 'data-design', title: 'Database design and migrations', description: 'Model relational data and keep schema changes versioned and repeatable.', stack: ['PostgreSQL', 'Flyway', 'MySQL'], icon: 'database' },
+  { id: 'web-apps', title: 'Full-stack web applications', description: 'Connect usable web interfaces to application workflows and persistent data.', stack: ['React', 'Next.js', 'TypeScript'], icon: 'web' },
+  { id: 'serverless', title: 'Serverless applications', description: 'Build lightweight API routes and data features on edge platforms.', stack: ['Hono', 'Cloudflare Workers', 'Cloudflare D1'], icon: 'cloud' },
+] as const
+
+export const workProcess = [
+  { title: 'Discuss', description: 'Share the problem, goals, and context.' },
+  { title: 'Scope', description: 'Agree on a practical first version and boundaries.' },
+  { title: 'Build', description: 'Implement, review, and refine the agreed work.' },
+  { title: 'Hand over', description: 'Walk through the result and its next steps.' },
+] as const
+
+export const faq = [
+  { question: 'How do we get started?', answer: 'Send me a short description of the problem, the outcome you have in mind, and any relevant deadlines. We can discuss the scope by email or WhatsApp.' },
+  { question: 'What technologies do you work with?', answer: 'My main backend focus is Java, Spring Boot, REST APIs, PostgreSQL, and Flyway. I also build with React, Next.js, TypeScript, Hono, and Cloudflare Workers.' },
+  { question: 'What opportunities are you open to?', answer: 'I am open to backend engineering roles, internships, freelance projects, and technical collaborations. I am based in Nakuru, Kenya (EAT).' },
+  { question: 'Where can I review your code?', answer: 'Visit my public GitHub profile to browse available repositories. Project-specific repository links appear on case-study pages when verified.' },
+] as const

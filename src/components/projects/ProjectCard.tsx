@@ -1,23 +1,29 @@
-import { ArrowUpRight, Code2, ExternalLink } from 'lucide-react'
-import { Link } from 'react-router-dom'
-import { motion } from 'motion/react'
 import { useState } from 'react'
+import { motion } from 'motion/react'
+import { Link } from 'react-router-dom'
+import { ExternalLink } from 'lucide-react'
 import type { Project } from '../../data/content'
 import TechBadge from '../ui/TechBadge'
+import Button from '../ui/Button'
 
 function ProjectArtwork({ project }: { project: Project }) {
-  const [imageAvailable, setImageAvailable] = useState(Boolean(project.preview))
-  const hasPreview = Boolean(project.preview) && imageAvailable
-  return <div className={`project-artwork ${hasPreview ? 'has-preview' : ''}`}>
-    {hasPreview ? <img src={project.preview} alt={`${project.name} application screenshot`} loading="lazy" onError={() => setImageAvailable(false)} /> : <div className={`artwork-schematic artwork-${project.id}`} aria-hidden="true"><div className="schematic-top"><i/><i/><i/><span>{project.name.toLowerCase().replaceAll(' ', '-')}</span></div><div className="schematic-body"><div className="schematic-sidebar"><b/><i/><i/><i/></div><div className="schematic-content"><b/><i/><i/><div className="schematic-grid"><i/><i/><i/></div></div></div></div>}
-    {!hasPreview && <span className="preview-caption">Conceptual project illustration · not a product screenshot</span>}
-    <span className="project-open" aria-hidden="true"><ArrowUpRight size={19}/></span>
+  const screenshot = project.visuals?.gallery?.find((item) => item.kind === 'Screenshot')
+  const [sourceIndex, setSourceIndex] = useState(0)
+  const sources = [screenshot?.src, project.preview].filter((source): source is string => Boolean(source))
+  const source = sources[sourceIndex]
+  const visualKind = source === screenshot?.src ? 'Screenshot' : 'Illustration'
+  const [loaded, setLoaded] = useState(false)
+  return <div className={`project-artwork ${source ? 'has-preview' : 'no-preview'}`}>
+    {source ? <><div className={`project-image-skeleton ${loaded ? 'is-loaded' : ''}`} aria-hidden="true"/><img className={loaded ? 'image-revealed' : 'image-pending'} src={source} alt={source === screenshot?.src ? screenshot.alt : `${project.name} illustration`} loading="lazy" width="960" height="540" onLoad={() => setLoaded(true)} onError={() => { if (sourceIndex < sources.length - 1) { setLoaded(false); setSourceIndex((index) => index + 1) } }}/><span className="preview-kind">{visualKind}</span></> : <div className="project-art-placeholder"><span>Project preview not supplied</span></div>}
+    <div className="project-quick-peek"><b>Project details</b><ul>{project.facts.slice(0, 2).map((fact) => <li key={fact}>{fact}</li>)}</ul></div>
   </div>
 }
 
+const statusLabels: Record<Project['status'], string> = { Deployed: 'Live', 'In progress': 'In progress', 'Design stage': 'Design', 'Needs review': 'Needs review' }
+
 export default function ProjectCard({ project, index = 0 }: { project: Project; index?: number }) {
-  return <motion.article className="project-card" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.42, delay: (index % 3) * 0.06 }}>
-    <Link to={`/project/${project.id}`} className="project-card-link" aria-label={`Read ${project.name} case study`}><ProjectArtwork project={project}/><div className="project-card-body"><div className="project-meta"><span>{project.category}</span><span className={`status-pill status-${project.status.toLowerCase().replaceAll(' ', '-')}`}>{project.status}</span></div><h3>{project.name}<ArrowUpRight size={18}/></h3><p>{project.summary}</p><span className="project-focus"><b>Focus</b>{project.focus}</span><div className="project-stack">{project.stack.slice(0, 4).map((item) => <TechBadge key={item} name={item}/>)}</div></div></Link>
-    <div className="project-card-actions"><Link to={`/project/${project.id}`} className="text-link">Read case study <ArrowUpRight size={15}/></Link><span className="project-external-actions">{project.repository && <a className="quiet-link" href={project.repository} target="_blank" rel="noreferrer" aria-label={`${project.name} GitHub repository`}><Code2 size={14}/> Source</a>}{project.live && <a className="quiet-link" href={project.live} target="_blank" rel="noreferrer">Live <ExternalLink size={14}/></a>}</span></div>
+  return <motion.article className="project-card surface-glass" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.42, delay: (index % 3) * 0.06 }}>
+    <Link to={`/project/${project.id}`} className="project-card-link" aria-label={`Open ${project.name} case study`}><ProjectArtwork project={project}/><div className="project-card-body"><div className="project-meta"><span>{project.category}</span><span className={`status-pill status-${project.status.toLowerCase().replaceAll(' ', '-')}`}>{statusLabels[project.status]}</span></div><h3>{project.name}</h3><p>{project.summary}</p><div className="project-stack">{project.stack.slice(0, 5).map((item) => <TechBadge key={item} name={item}/>)}{project.stack.length > 5 && <span className="tech-more">+{project.stack.length - 5} more</span>}</div></div></Link>
+    <div className="project-card-actions"><Button to={`/project/${project.id}`} variant="primary" size="sm">Case study</Button>{project.live && <Button href={project.live} target="_blank" variant="secondary" size="sm" leadingIcon={<ExternalLink size={14}/>}>Live site</Button>}</div>
   </motion.article>
 }

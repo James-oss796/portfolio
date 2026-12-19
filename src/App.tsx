@@ -1,9 +1,12 @@
 import { lazy, Suspense, useEffect } from 'react'
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
+import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom'
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import Navbar from './components/layout/Navbar'
 import Footer from './components/layout/Footer'
 import ThemeController from './components/layout/ThemeController'
+import PaletteController from './components/layout/PaletteController'
+import { BackToTop, CommandPalette, MobileContactBar, ScrollProgress, ScrollRevealController, ToastViewport } from './components/layout/SiteUtilities'
+import Logo from './components/ui/Logo'
 import Home from './pages/Home'
 import Projects from './pages/Projects'
 import ProjectDetails from './pages/ProjectDetails'
@@ -38,14 +41,14 @@ function RouteView() {
         <Route path="/about" element={<About />} />
         <Route path="/playground" element={<Suspense fallback={<main className="page-main container"><p>Loading the engineering lab…</p></main>}><Playground /></Suspense>} />
         <Route path="/contact" element={<Contact />} />
-        <Route path="*" element={<main className="page-main container not-found"><span className="eyebrow">404 / PAGE NOT FOUND</span><h1>This route doesn’t exist.</h1><a className="text-link" href="/">Return home</a></main>} />
+        <Route path="*" element={<main className="page-main container not-found"><Logo size="lg"/><span className="eyebrow">404 / PAGE NOT FOUND</span><h1>This route doesn’t exist.</h1><Link className="text-link" to="/">Return home</Link><Link className="text-link" to="/contact">Contact me</Link></main>} />
       </Routes>
     </motion.div>
   </AnimatePresence>
 }
 
 function App() {
-  return <MotionConfig reducedMotion="user"><ThemeController><BrowserRouter><a className="skip-link" href="#main-content">Skip to content</a><Navbar /><div id="main-content" tabIndex={-1}><RouteView /></div><Footer /></BrowserRouter></ThemeController></MotionConfig>
+  return <MotionConfig reducedMotion="user"><ThemeController><PaletteController><BrowserRouter><a className="skip-link" href="#main-content">Skip to content</a><ScrollProgress/><ScrollRevealController/><Navbar /><div id="main-content" tabIndex={-1}><RouteView /></div><Footer /><CommandPalette/><ToastViewport/><BackToTop/><MobileContactBar/></BrowserRouter></PaletteController></ThemeController></MotionConfig>
 }
 
 export default App

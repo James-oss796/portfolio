@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowUpRight, Code2 } from 'lucide-react'
+import { Code2 } from 'lucide-react'
 import { profile } from '../../data/content'
 
 type GitHubRepo = { name: string; html_url: string; description: string | null; language: string | null }
@@ -16,5 +16,5 @@ export default function RepositoryHighlights() {
   }, [])
   if (!repos?.length) return null
   const ordered = [...repos].sort((a, b) => [...highlighted.keys()].indexOf(a.name.toLowerCase()) - [...highlighted.keys()].indexOf(b.name.toLowerCase()))
-  return <section className="github-repositories"><div className="github-repositories-heading"><div><span className="eyebrow">PUBLIC REPOSITORY HIGHLIGHTS</span><h2>Open work on <em>GitHub.</em></h2></div><a href={profile.github} target="_blank" rel="noreferrer" className="text-link">All repositories <ArrowUpRight size={15}/></a></div><div className="github-repository-grid">{ordered.map((repo) => <a href={repo.html_url} key={repo.name} target="_blank" rel="noreferrer" className="github-repository"><span><Code2 size={16}/>{repo.language ?? 'Public repository'}</span><b>{highlighted.get(repo.name.toLowerCase()) ?? repo.name}<ArrowUpRight size={15}/></b><small>{repo.description || 'Open the repository to explore the source and project notes.'}</small></a>)}</div></section>
+  return <section className="github-repositories"><div className="github-repositories-heading"><div><span className="eyebrow">PUBLIC REPOSITORY HIGHLIGHTS</span><h2>Open work on <em>GitHub.</em></h2></div></div><div className="github-repository-grid">{ordered.map((repo) => <a href={repo.html_url} key={repo.name} target="_blank" rel="noopener noreferrer" className="github-repository"><span><Code2 size={16}/>{repo.language ?? 'Public repository'}</span><b>{highlighted.get(repo.name.toLowerCase()) ?? repo.name}</b><small>{repo.description || 'Open the repository to explore the source and project notes.'}</small></a>)}</div></section>
 }

@@ -4,11 +4,15 @@
   --color-border: var(--border);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
-  --color-accent: var(--accent);
-  --font-display: 'Fraunces', Georgia, serif;
-  --font-sans: 'Inter', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --color-accent: var(--accent-primary);
+  --font-display: 'Instrument Serif', 'Instrument Serif Fallback', Georgia, serif;
+  --font-sans: 'DM Sans', 'DM Sans Fallback', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', 'JetBrains Mono Fallback', ui-monospace, monospace;
 }
+
+@font-face { font-family: 'Instrument Serif Fallback'; src: local('Georgia'); size-adjust: 98%; ascent-override: 88%; descent-override: 22%; line-gap-override: 0%; }
+@font-face { font-family: 'DM Sans Fallback'; src: local('Arial'); size-adjust: 102%; ascent-override: 94%; descent-override: 24%; line-gap-override: 0%; }
+@font-face { font-family: 'JetBrains Mono Fallback'; src: local('Consolas'); size-adjust: 97%; ascent-override: 92%; descent-override: 24%; line-gap-override: 0%; }
 
 :root {
   color-scheme: light;
@@ -18,11 +22,21 @@
   --border: #E2DCCE;
   --ink: #16140F;
   --muted: #6B655A;
-  --accent: #C2410C;
+  --accent-primary: #C2410C;
+  --accent-ink: #FFF7ED;
+  --accent-text: #9A3412;
   --accent-soft: #F9E3D7;
+  --accent-glow: rgba(194, 65, 12, .18);
+  --border-tint: color-mix(in srgb, var(--border) 72%, var(--accent-primary) 28%);
+  --accent: var(--accent-primary);
   --shadow: 0 16px 48px rgba(43, 34, 19, .075);
   --shadow-card: 0 8px 30px rgba(43, 34, 19, .055);
-  --glass: rgba(255, 255, 255, .78);
+  --glass: rgba(255, 255, 255, .66);
+  --glass-border: color-mix(in srgb, var(--border) 78%, var(--accent) 22%);
+  --glass-highlight: rgba(255, 255, 255, .58);
+  --glass-blur: 16px;
+  --logo-bg: #16140F;
+  --logo-j: #F6F3EC;
 }
 
 :root[data-theme='dark'] {
@@ -33,9 +47,42 @@
   --border: #2E2C25;
   --ink: #F2EEE4;
   --muted: #A09A8B;
-  --accent: #FF7A45;
+  --accent-primary: #FF7A45;
+  --accent-ink: #29130B;
+  --accent-text: #FF9B74;
   --accent-soft: #38231A;
+  --accent-glow: rgba(255, 122, 69, .22);
+  --border-tint: color-mix(in srgb, var(--border) 72%, var(--accent-primary) 28%);
+  --accent: var(--accent-primary);
   --shadow: 0 18px 56px rgba(0, 0, 0, .26);
   --shadow-card: 0 8px 30px rgba(0, 0, 0, .19);
-  --glass: rgba(27, 26, 22, .88);
+  --glass: rgba(255, 255, 255, .055);
+  --glass-border: color-mix(in srgb, var(--border) 78%, var(--accent) 22%);
+  --glass-highlight: rgba(255, 255, 255, .08);
+  --glass-blur: 16px;
+  --logo-bg: #F2EEE4;
+  --logo-j: #12110E;
 }
+
+:root[data-palette='ember'][data-theme='light'] { --accent-primary: #C2410C; --accent-ink: #FFF7ED; --accent-text: #9A3412; --accent-soft: #F9E3D7; --accent-glow: rgba(194, 65, 12, .18); --border-tint: color-mix(in srgb, var(--border) 72%, #9A3412 28%); }
+:root[data-palette='ember'][data-theme='dark'] { --accent-primary: #FF7A45; --accent-ink: #29130B; --accent-text: #FF9B74; --accent-soft: #38231A; --accent-glow: rgba(255, 122, 69, .22); --border-tint: color-mix(in srgb, var(--border) 72%, #FF9B74 28%); }
+
+:root[data-palette='lime'][data-theme='light'] { --accent-primary: #A3E635; --accent-ink: #18220B; --accent-text: #4D7C0F; --accent-soft: #EEF8D8; --accent-glow: rgba(77, 124, 15, .18); --border-tint: color-mix(in srgb, var(--border) 72%, #4D7C0F 28%); }
+:root[data-palette='lime'][data-theme='dark'] { --accent-primary: #A3E635; --accent-ink: #18220B; --accent-text: #BEF264; --accent-soft: #283318; --accent-glow: rgba(190, 242, 100, .2); --border-tint: color-mix(in srgb, var(--border) 72%, #BEF264 28%); }
+:root[data-palette='violet'][data-theme='light'] { --accent-primary: #6D28D9; --accent-ink: #FFFFFF; --accent-text: #6D28D9; --accent-soft: #EEE7FA; --accent-glow: rgba(109, 40, 217, .18); --border-tint: color-mix(in srgb, var(--border) 72%, #6D28D9 28%); }
+:root[data-palette='violet'][data-theme='dark'] { --accent-primary: #A78BFA; --accent-ink: #21143D; --accent-text: #C4B5FD; --accent-soft: #2B2240; --accent-glow: rgba(196, 181, 253, .2); --border-tint: color-mix(in srgb, var(--border) 72%, #C4B5FD 28%); }
+:root[data-palette='crimson'][data-theme='light'] { --accent-primary: #BE123C; --accent-ink: #FFFFFF; --accent-text: #BE123C; --accent-soft: #F9E2E8; --accent-glow: rgba(190, 18, 60, .18); --border-tint: color-mix(in srgb, var(--border) 72%, #BE123C 28%); }
+:root[data-palette='crimson'][data-theme='dark'] { --accent-primary: #FB7185; --accent-ink: #380D17; --accent-text: #FDA4AF; --accent-soft: #3B2027; --accent-glow: rgba(253, 164, 175, .2); --border-tint: color-mix(in srgb, var(--border) 72%, #FDA4AF 28%); }
+:root[data-palette='amber'][data-theme='light'] { --accent-primary: #B45309; --accent-ink: #FFFFFF; --accent-text: #92400E; --accent-soft: #F9EBDD; --accent-glow: rgba(146, 64, 14, .18); --border-tint: color-mix(in srgb, var(--border) 72%, #92400E 28%); }
+:root[data-palette='amber'][data-theme='dark'] { --accent-primary: #FBBF24; --accent-ink: #2B1B04; --accent-text: #FCD34D; --accent-soft: #3C3117; --accent-glow: rgba(252, 211, 77, .2); --border-tint: color-mix(in srgb, var(--border) 72%, #FCD34D 28%); }
+:root[data-palette='moss'][data-theme='light'] { --accent-primary: #3F6212; --accent-ink: #FFFFFF; --accent-text: #3F6212; --accent-soft: #E7EDD9; --accent-glow: rgba(63, 98, 18, .18); --border-tint: color-mix(in srgb, var(--border) 72%, #3F6212 28%); }
+:root[data-palette='moss'][data-theme='dark'] { --accent-primary: #A3B18A; --accent-ink: #1B2114; --accent-text: #A3B18A; --accent-soft: #2B3024; --accent-glow: rgba(163, 177, 138, .2); --border-tint: color-mix(in srgb, var(--border) 72%, #A3B18A 28%); }
+
+@property --accent-primary { syntax: '<color>'; inherits: true; initial-value: #C2410C; }
+@property --accent-ink { syntax: '<color>'; inherits: true; initial-value: #FFF7ED; }
+@property --accent-text { syntax: '<color>'; inherits: true; initial-value: #9A3412; }
+@property --accent-soft { syntax: '<color>'; inherits: true; initial-value: #F9E3D7; }
+@property --accent-glow { syntax: '<color>'; inherits: true; initial-value: rgba(194, 65, 12, .18); }
+@property --border-tint { syntax: '<color>'; inherits: true; initial-value: #E4C8BB; }
+
+:root { transition: --accent-primary .4s ease, --accent-ink .4s ease, --accent-text .4s ease, --accent-soft .4s ease, --accent-glow .4s ease, --border-tint .4s ease; }

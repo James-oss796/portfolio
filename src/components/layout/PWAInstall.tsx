@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Download } from 'lucide-react'
+import Button from '../ui/Button'
 
 type InstallPrompt = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }> }
 
@@ -11,5 +12,5 @@ export default function PWAInstall() {
     return () => window.removeEventListener('beforeinstallprompt', onInstall)
   }, [])
   if (!prompt) return null
-  return <button className="icon-button install-button" type="button" aria-label="Install portfolio app" title="Install app" onClick={async () => { await prompt.prompt(); await prompt.userChoice; setPrompt(null) }}><Download size={17}/></button>
+  return <Button className="install-button" type="button" variant="outline" iconOnly ariaLabel="Install portfolio app" tooltip="Install app" leadingIcon={<Download size={17}/>} onClick={async () => { await prompt.prompt(); await prompt.userChoice; setPrompt(null) }}/>
 }

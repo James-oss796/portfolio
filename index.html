@@ -5,30 +5,53 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#12110E" media="(prefers-color-scheme: dark)" />
+    <meta name="apple-mobile-web-app-title" content="JB Portfolio" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="description" content="James Brian Ndung’u is a backend software engineer in Nakuru, Kenya, focused on Java, Spring Boot, PostgreSQL, and practical software systems." />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="James Brian Ndung’u — Backend Software Engineer" />
     <meta property="og:description" content="Backend engineering, projects, systems thinking, and ways to connect with James Brian Ndung’u." />
     <meta property="og:image" content="/og-image.svg" />
+    <meta name="twitter:image" content="/og-image.svg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="James Brian Ndung’u — Backend Software Engineer" />
     <meta name="twitter:description" content="Java · Spring Boot · PostgreSQL · Nakuru, Kenya" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;650;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
     <script>
+      const html = document.documentElement;
       try {
         const saved = localStorage.getItem('jb-theme');
         const preferred = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        document.documentElement.dataset.theme = saved === 'dark' || saved === 'light' ? saved : preferred;
-      } catch { document.documentElement.dataset.theme = 'light'; }
+        html.dataset.theme = saved === 'dark' || saved === 'light' ? saved : preferred;
+      } catch {
+        html.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      try {
+        const palettes = ['ember', 'lime', 'violet', 'crimson', 'amber', 'moss'];
+        const pinned = localStorage.getItem('jb-palette-pinned');
+        let palette = palettes.includes(pinned) ? pinned : null;
+        if (!palette) {
+          const stored = localStorage.getItem('jb-palette-index');
+          let index = stored === null ? 0 : (Number(stored) + (sessionStorage.getItem('jb-palette-session-seen') === '1' ? 0 : 1)) % palettes.length;
+          if (!Number.isInteger(index) || index < 0) index = 0;
+          palette = palettes[index];
+          localStorage.setItem('jb-palette-index', String(index));
+        }
+        sessionStorage.setItem('jb-palette-session-seen', '1');
+        html.dataset.palette = palette || 'ember';
+      } catch {
+        html.dataset.palette = 'ember';
+      }
     </script>
     <title>James Brian Ndung’u — Backend Software Engineer</title>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"James Brian Ndung’u","jobTitle":"Backend Software Engineer","email":"mailto:jamesbriandungu@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Nakuru","addressCountry":"KE"},"sameAs":["https://github.com/James-oss796","https://linkedin.com/in/jamesbrian254"]}</script>
+    <!-- Optional privacy-friendly analytics. Keep disabled until a real deployment domain and account are configured.
+    <script defer data-domain="YOUR_DOMAIN" src="https://plausible.io/js/script.js"></script>
+    -->
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><noscript><main><h1>James Brian Ndung’u</h1><p>Backend Software Engineer · Java · Spring Boot · PostgreSQL · Nakuru, Kenya</p></main></noscript></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
