@@ -1,0 +1,4 @@
+project_id = "james-brian-portfolio"
+
+[functions.submit-feedback]
+verify_jwt = true

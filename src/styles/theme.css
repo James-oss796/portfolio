@@ -1,0 +1,41 @@
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: light;
+  --background: #F6F3EC;
+  --surface: #FFFFFF;
+  --surface-soft: #F0ECE3;
+  --border: #E2DCCE;
+  --ink: #16140F;
+  --muted: #6B655A;
+  --accent: #C2410C;
+  --accent-soft: #F9E3D7;
+  --shadow: 0 16px 48px rgba(43, 34, 19, .075);
+  --shadow-card: 0 8px 30px rgba(43, 34, 19, .055);
+  --glass: rgba(255, 255, 255, .78);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --background: #12110E;
+  --surface: #1B1A16;
+  --surface-soft: #22211C;
+  --border: #2E2C25;
+  --ink: #F2EEE4;
+  --muted: #A09A8B;
+  --accent: #FF7A45;
+  --accent-soft: #38231A;
+  --shadow: 0 18px 56px rgba(0, 0, 0, .26);
+  --shadow-card: 0 8px 30px rgba(0, 0, 0, .19);
+  --glass: rgba(27, 26, 22, .88);
+}
